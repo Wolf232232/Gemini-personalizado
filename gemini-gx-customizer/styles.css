@@ -1,0 +1,116 @@
+/* Gemini GX Customizer — estilos base seguros */
+
+#gx-gemini-bg-layer,
+#gx-gemini-bg-overlay,
+#gx-gemini-particles {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: none;
+}
+
+#gx-gemini-bg-layer {
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-position: center center;
+  transform: scale(1.03);
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+#gx-gemini-bg-overlay {
+  z-index: 0;
+  background: #000;
+  transition: opacity 0.25s ease;
+}
+
+#gx-gemini-particles {
+  z-index: 0;
+}
+
+html.gx-custom-active #gx-gemini-bg-layer,
+html.gx-custom-active #gx-gemini-bg-overlay {
+  display: block;
+}
+
+html.gx-custom-active.gx-particles-on #gx-gemini-particles {
+  display: block;
+}
+
+/* Asegurar que la app flote por encima del fondo sin romper modales Angular */
+html.gx-custom-active,
+html.gx-custom-active body {
+  background: #07080d !important;
+}
+
+html.gx-custom-active body {
+  background: transparent !important;
+}
+
+html.gx-custom-active chat-app,
+html.gx-custom-active mat-sidenav-container,
+html.gx-custom-active bard-sidenav-container,
+html.gx-custom-active mat-sidenav-content,
+html.gx-custom-active bard-sidenav-content,
+html.gx-custom-active main,
+html.gx-custom-active chat-window,
+html.gx-custom-active .chat-window,
+html.gx-custom-active .chat-container,
+html.gx-custom-active infinite-scroller {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Desactivar degradados opacos que tapan el fondo detrás del cuadro de entrada */
+html.gx-custom-active .bottom-container,
+html.gx-custom-active .input-area-container,
+html.gx-custom-active .input-gradient,
+html.gx-custom-active .input-area-container::before,
+html.gx-custom-active .bottom-container::before,
+html.gx-custom-active .top-bar-actions {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Botón flotante rápido (discreto en esquina inferior derecha) */
+#gx-quick-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9990;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--gx-accent, #fa1e4e);
+  background: rgba(12, 13, 22, 0.72);
+  color: #f4f4f8;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  opacity: 0.55;
+  padding: 0;
+}
+
+html.gx-fab-visible #gx-quick-fab {
+  display: flex;
+}
+
+#gx-quick-fab:hover {
+  opacity: 1;
+  transform: scale(1.08);
+  box-shadow: 0 0 14px var(--gx-accent-alpha, rgba(250, 30, 78, 0.55));
+}
+
+#gx-quick-fab.gx-fab-off {
+  border-color: rgba(255, 255, 255, 0.28);
+  opacity: 0.4;
+}
