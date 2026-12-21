@@ -1,0 +1,173 @@
+/* Gemini GX Customizer v0.2 — arquitectura sin colisiones de z-index */
+
+#gx-gemini-bg-layer,
+#gx-gemini-bg-overlay,
+#gx-gemini-texture-layer,
+#gx-gemini-vignette-layer,
+#gx-gemini-particles {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: none;
+  contain: layout style paint;
+}
+
+#gx-gemini-bg-layer {
+  z-index: -5;
+  background-repeat: no-repeat;
+  background-position: center center;
+  transform-origin: center center;
+  transform: var(--gx-bg-scale, scale(1));
+  filter: var(--gx-bg-filter, none);
+  transition: opacity 0.2s ease;
+}
+
+#gx-gemini-bg-overlay {
+  z-index: -4;
+  background: #000000;
+  opacity: var(--gx-overlay-opacity, 0.22);
+}
+
+#gx-gemini-texture-layer {
+  z-index: -3;
+  background-repeat: repeat;
+  background-position: top left;
+  opacity: var(--gx-texture-opacity, 0.22);
+}
+
+#gx-gemini-vignette-layer {
+  z-index: -2;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 42%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  opacity: var(--gx-vignette-opacity, 0.35);
+}
+
+#gx-gemini-particles {
+  z-index: -1;
+}
+
+/* Activación de capas */
+html.gx-custom-active #gx-gemini-bg-layer,
+html.gx-custom-active #gx-gemini-bg-overlay,
+html.gx-custom-active #gx-gemini-vignette-layer {
+  display: block;
+}
+
+html.gx-custom-active.gx-texture-on #gx-gemini-texture-layer {
+  display: block;
+}
+
+html.gx-custom-active.gx-particles-on #gx-gemini-particles {
+  display: block;
+}
+
+/* Contexto de apilamiento limpio en body (sin bloquear modales ni cdk-overlay) */
+html.gx-custom-active {
+  background: #07080d !important;
+}
+
+html.gx-custom-active.gx-force-dark {
+  color-scheme: dark !important;
+}
+
+html.gx-custom-active body {
+  background: transparent !important;
+  isolation: isolate;
+}
+
+/* Transparencia de contenedores sin crear stacking contexts internos */
+html.gx-custom-active chat-app,
+html.gx-custom-active mat-sidenav-container,
+html.gx-custom-active bard-sidenav-container,
+html.gx-custom-active mat-sidenav-content,
+html.gx-custom-active bard-sidenav-content,
+html.gx-custom-active main,
+html.gx-custom-active chat-window,
+html.gx-custom-active .chat-window,
+html.gx-custom-active .chat-container,
+html.gx-custom-active infinite-scroller {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Quitar degradados opacos que cubren el fondo */
+html.gx-custom-active .bottom-container,
+html.gx-custom-active .input-area-container,
+html.gx-custom-active .input-gradient,
+html.gx-custom-active .input-area-container::before,
+html.gx-custom-active .bottom-container::before {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Botón flotante rápido (esquina inferior derecha) */
+#gx-quick-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9990;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--gx-accent, #fa1e4e);
+  background: rgba(12, 13, 22, 0.78);
+  color: #f4f4f8;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.16s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  opacity: 0.58;
+  padding: 0;
+}
+
+html.gx-fab-visible #gx-quick-fab {
+  display: flex;
+}
+
+#gx-quick-fab:hover {
+  opacity: 1;
+  transform: scale(1.08);
+  box-shadow: 0 0 16px rgba(var(--gx-r, 250), var(--gx-g, 30), var(--gx-b, 78), 0.55);
+}
+
+#gx-quick-fab.gx-fab-off {
+  border-color: rgba(255, 255, 255, 0.28);
+  opacity: 0.42;
+}
+
+/* Aviso breve (toast) para atajo Alt+Shift+G */
+#gx-toast {
+  position: fixed;
+  bottom: 60px;
+  right: 16px;
+  z-index: 9995;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(var(--gx-r, 250), var(--gx-g, 30), var(--gx-b, 78), 0.55);
+  background: rgba(12, 13, 22, 0.9);
+  color: #f3f4f9;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+#gx-toast.gx-toast-show {
+  opacity: 1;
+  transform: translateY(0);
+}

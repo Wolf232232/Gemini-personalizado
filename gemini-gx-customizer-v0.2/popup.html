@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini GX Customizer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="gx-header">
+    <div class="gx-brand">
+      <img src="icons/icon48.png" alt="" class="gx-logo-img" />
+      <div>
+        <h1>Gemini <span>GX</span> <small class="gx-ver">v0.2</small></h1>
+        <p class="gx-subtitle">Personalizador para Opera GX</p>
+      </div>
+    </div>
+    <label class="gx-switch" title="Activar o desactivar tema (Alt+Shift+G)">
+      <input type="checkbox" id="enabled" />
+      <span class="gx-slider"></span>
+    </label>
+  </header>
+
+  <nav class="gx-tabs" role="tablist">
+    <button class="gx-tab active" data-tab="fondo">Fondo</button>
+    <button class="gx-tab" data-tab="estilo">Estilo GX</button>
+    <button class="gx-tab" data-tab="chat">Chat</button>
+    <button class="gx-tab" data-tab="extras">Extras</button>
+  </nav>
+
+  <main class="gx-body">
+    <!-- TAB: FONDO -->
+    <section class="gx-panel active" id="tab-fondo">
+      <div class="preview-card" id="livePreview">
+        <div class="preview-overlay" id="previewOverlay"></div>
+        <div class="preview-texture" id="previewTexture"></div>
+        <div class="preview-vignette" id="previewVignette"></div>
+        <div class="preview-mock">
+          <div class="mock-bubble"></div>
+          <div class="mock-line w-70"></div>
+          <div class="mock-line w-45"></div>
+        </div>
+        <span class="preview-badge" id="previewBadge">GX Neon</span>
+      </div>
+
+      <div class="field">
+        <label>Tipo de fondo</label>
+        <div class="segmented" id="bgTypeGroup">
+          <button data-bg="preset">Presets</button>
+          <button data-bg="gradient">Gradiente</button>
+          <button data-bg="solid">Color</button>
+          <button data-bg="image-url">URL</button>
+          <button data-bg="image-local">PC</button>
+        </div>
+      </div>
+
+      <div class="field bg-section" data-for="preset">
+        <label>Temas listos (8)</label>
+        <div class="preset-grid" id="presetGrid"></div>
+      </div>
+
+      <div class="field bg-section" data-for="solid">
+        <label for="solidColor">Color sólido</label>
+        <input type="color" id="solidColor" />
+      </div>
+
+      <div class="field bg-section" data-for="gradient">
+        <label>Gradiente personalizado</label>
+        <div class="row-inline">
+          <input type="color" id="gradColor1" title="Color 1" />
+          <input type="color" id="gradColor2" title="Color 2" />
+          <div class="range-mini">
+            <span>Ángulo: <b id="val-gradAngle">135°</b></span>
+            <input type="range" id="gradAngle" min="0" max="360" step="5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="field bg-section" data-for="image-url">
+        <label for="imageUrl">URL de imagen o GIF (https://...)</label>
+        <input type="url" id="imageUrl" placeholder="https://ejemplo.com/fondo.webp" />
+      </div>
+
+      <div class="field bg-section" data-for="image-local">
+        <label>Subir imagen o GIF animado desde tu PC</label>
+        <div class="upload-row">
+          <label class="btn-outline" for="localImageInput">Elegir archivo…</label>
+          <input type="file" id="localImageInput" accept="image/*" hidden />
+          <button class="btn-ghost" id="clearLocalImage" type="button">Quitar</button>
+        </div>
+        <p class="hint" id="localImageStatus">Estáticas: optimizadas a 1920 px WebP. GIFs: animados hasta 2.8 MB.</p>
+      </div>
+
+      <div class="field bg-section" data-for="image-url image-local">
+        <label for="bgFit">Ajuste de imagen</label>
+        <select id="bgFit">
+          <option value="cover">Cubrir pantalla (cover)</option>
+          <option value="contain">Mostrar entera (contain)</option>
+          <option value="center">Tamaño original centrada</option>
+        </select>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field two-col">
+        <div>
+          <label for="texture">Textura superpuesta</label>
+          <select id="texture">
+            <option value="none">Ninguna</option>
+            <option value="hex-mesh">Panal Hex</option>
+            <option value="gx-grid">Rejilla GX</option>
+            <option value="cyber-dots">Puntos Cyber</option>
+            <option value="scanlines">Scanlines CRT</option>
+            <option value="film-grain">Grano Film</option>
+          </select>
+        </div>
+        <div>
+          <label>Opacidad <b id="val-textureOpacity">22%</b></label>
+          <input type="range" id="textureOpacity" min="0" max="0.85" step="0.02" />
+        </div>
+      </div>
+
+      <div class="field two-col">
+        <div>
+          <label>Desenfoque <b id="val-bgBlur">0px</b></label>
+          <input type="range" id="bgBlur" min="0" max="30" step="1" />
+        </div>
+        <div>
+          <label>Oscurecimiento <b id="val-bgOverlay">22%</b></label>
+          <input type="range" id="bgOverlay" min="0" max="0.9" step="0.02" />
+        </div>
+      </div>
+
+      <div class="field two-col">
+        <div>
+          <label>Viñeta <b id="val-bgVignette">35%</b></label>
+          <input type="range" id="bgVignette" min="0" max="0.85" step="0.02" />
+        </div>
+        <div>
+          <label>Brillo <b id="val-bgBrightness">100%</b></label>
+          <input type="range" id="bgBrightness" min="30" max="150" step="5" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Saturación <b id="val-bgSaturation">112%</b></label>
+        <input type="range" id="bgSaturation" min="0" max="200" step="4" />
+      </div>
+
+      <div class="field two-col">
+        <div>
+          <label for="particleMode">Partículas</label>
+          <select id="particleMode">
+            <option value="none">Desactivadas</option>
+            <option value="floating">Flotantes</option>
+            <option value="constellation">Constelación</option>
+            <option value="sparks">Chispas</option>
+          </select>
+        </div>
+        <div>
+          <label for="particleDensity">Densidad</label>
+          <select id="particleDensity">
+            <option value="low">Ligera (Eco)</option>
+            <option value="medium">Equilibrada</option>
+            <option value="high">Intensa</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: ESTILO GX -->
+    <section class="gx-panel" id="tab-estilo">
+      <div class="field">
+        <label>Color de acento GX</label>
+        <div class="swatch-row">
+          <button class="swatch" data-accent="#fa1e4e" style="background:#fa1e4e" title="GX Red"></button>
+          <button class="swatch" data-accent="#00e5ff" style="background:#00e5ff" title="Cyber Cyan"></button>
+          <button class="swatch" data-accent="#b026ff" style="background:#b026ff" title="Neon Purple"></button>
+          <button class="swatch" data-accent="#00ff88" style="background:#00ff88" title="Matrix Green"></button>
+          <button class="swatch" data-accent="#ff7a18" style="background:#ff7a18" title="Solar Orange"></button>
+          <button class="swatch" data-accent="#ff4ecd" style="background:#ff4ecd" title="Vapor Pink"></button>
+          <input type="color" id="accentColor" title="Color personalizado" />
+        </div>
+      </div>
+
+      <label class="toggle-row">
+        <span>Cristal translúcido (Glassmorphism)</span>
+        <input type="checkbox" id="glassMode" />
+      </label>
+
+      <div class="field">
+        <label>Opacidad de paneles <b id="val-panelOpacity">56%</b></label>
+        <input type="range" id="panelOpacity" min="0.1" max="0.95" step="0.02" />
+      </div>
+
+      <div class="field">
+        <label>Desenfoque de cristal <b id="val-panelBlur">14px</b></label>
+        <input type="range" id="panelBlur" min="0" max="28" step="1" />
+      </div>
+
+      <div class="divider"></div>
+
+      <label class="toggle-row">
+        <span>Barra lateral flotante y redondeada</span>
+        <input type="checkbox" id="floatingSidebar" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Brillo neón al escribir en el cuadro</span>
+        <input type="checkbox" id="inputGlow" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Burbujas de usuario teñidas con acento</span>
+        <input type="checkbox" id="bubbleTint" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Scrollbar estilizado con acento GX</span>
+        <input type="checkbox" id="customScrollbar" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Forzar texto claro (modo oscuro seguro)</span>
+        <input type="checkbox" id="forceDarkText" />
+      </label>
+    </section>
+
+    <!-- TAB: CHAT -->
+    <section class="gx-panel" id="tab-chat">
+      <div class="field">
+        <label>Ancho del chat (Widescreen) <b id="val-chatWidth">82%</b></label>
+        <input type="range" id="chatWidth" min="60" max="100" step="2" />
+      </div>
+
+      <div class="field">
+        <label for="fontFamily">Tipografía (offline)</label>
+        <select id="fontFamily">
+          <option value="default">Original de Gemini</option>
+          <option value="system">Sistema (moderna)</option>
+          <option value="clean">Sans limpia (lectura cómoda)</option>
+          <option value="mono">Monoespaciada (estilo coder)</option>
+          <option value="serif">Serif (estilo editorial)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Tamaño de fuente <b id="val-fontSize">15px</b></label>
+        <input type="range" id="fontSize" min="13" max="22" step="1" />
+      </div>
+
+      <div class="field">
+        <label>Interlineado <b id="val-lineHeight">1.6</b></label>
+        <input type="range" id="lineHeight" min="1.3" max="2.0" step="0.05" />
+      </div>
+
+      <div class="divider"></div>
+
+      <label class="toggle-row">
+        <span>Ocultar aviso inferior (Modo Zen)</span>
+        <input type="checkbox" id="zenHideFooter" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Cabecera translúcida compacta</span>
+        <input type="checkbox" id="zenCompactHeader" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Botón rápido flotante (✦) en pantalla</span>
+        <input type="checkbox" id="quickToggleBtn" />
+      </label>
+
+      <label class="toggle-row">
+        <span>Atajo rápido Alt + Shift + G</span>
+        <input type="checkbox" id="hotkeyEnabled" />
+      </label>
+    </section>
+
+    <!-- TAB: EXTRAS -->
+    <section class="gx-panel" id="tab-extras">
+      <div class="field">
+        <label>Snippets rápidos (añadir con 1 clic)</label>
+        <div class="snippet-row" id="snippetRow"></div>
+      </div>
+
+      <div class="field">
+        <label for="customCss">CSS personalizado adicional</label>
+        <textarea id="customCss" rows="5" placeholder="/* Ejemplo: .markdown strong { color: var(--gx-accent); } */"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-outline" id="exportBtn" type="button">Exportar JSON</button>
+        <label class="btn-outline" for="importInput">Importar JSON</label>
+        <input type="file" id="importInput" accept="application/json" hidden />
+      </div>
+
+      <button class="btn-danger" id="resetBtn" type="button">Restablecer valores de fábrica</button>
+    </section>
+  </main>
+
+  <footer class="gx-footer">
+    <p class="status-msg" id="statusMsg">Cambios guardados automáticamente en Opera GX.</p>
+  </footer>
+
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
